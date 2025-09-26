@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroBot - Enhanced Dual-Agent AI Electronics Advisor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body data-color-scheme="dark">
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+                <h1>ElectroBot</h1>
+                <span class="tagline">Enhanced Dual-Agent AI Advisor</span>
+            </div>
+            <div class="header-controls">
+                <div class="dataset-info">
+                    <span id="deviceCount">Loading 70+ devices...</span>
+                    <small>Rich Database • Multi-turn Conversations</small>
+                </div>
+                <button class="btn btn--outline theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application -->
+    <main class="app-main">
+        <!-- Enhanced Dual-Agent Chat Section -->
+        <section class="dual-chat-section">
+            <!-- Agents Header -->
+            <div class="agents-header">
+                <div class="agent-panel tech-optimist">
+                    <div class="agent-avatar">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="agent-info">
+                        <h3>TechOptimist</h3>
+                        <p>Premium Tech Enthusiast</p>
+                        <div class="agent-stats">
+                            <span class="stat">Debates: <strong id="techDebates">0</strong></span>
+                            <span class="stat">Score: <strong id="techScore">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="agent-status">
+                        <div class="status-indicator online"></div>
+                        <span>Ready to Debate</span>
+                    </div>
+                </div>
+                
+                <div class="vs-indicator">
+                    <span>VS</span>
+                    <div class="debate-intensity">
+                        <div class="intensity-bar" id="debateIntensity"></div>
+                        <small>Debate Intensity</small>
+                    </div>
+                </div>
+                
+                <div class="agent-panel value-guard">
+                    <div class="agent-avatar">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="agent-info">
+                        <h3>ValueGuard</h3>
+                        <p>Value & Savings Expert</p>
+                        <div class="agent-stats">
+                            <span class="stat">Debates: <strong id="valueDebates">0</strong></span>
+                            <span class="stat">Score: <strong id="valueScore">0</strong></span>
+                        </div>
+                    </div>
+                    <div class="agent-status">
+                        <div class="status-indicator online"></div>
+                        <span>Ready to Analyze</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Context Bar -->
+            <div class="conversation-context" id="conversationContext">
+                <div class="context-info">
+                    <span class="context-label">Current Topic:</span>
+                    <span class="context-value" id="currentTopic">Welcome to ElectroBot</span>
+                </div>
+                <div class="context-info">
+                    <span class="context-label">Turn:</span>
+                    <span class="context-value" id="conversationTurn">1</span>
+                </div>
+                <div class="context-actions">
+                    <button class="btn btn--sm btn--outline" id="clearChatBtn">
+                        <i class="fas fa-broom"></i> Clear Chat
+                    </button>
+                    <button class="btn btn--sm btn--outline" id="exportChatBtn">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <button class="btn btn--sm btn--outline" id="newConversationBtn">
+                        <i class="fas fa-plus"></i> New Topic
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Container -->
+            <div class="dual-chat-container" id="dualChatContainer">
+                <!-- Enhanced Welcome Section -->
+                <div class="welcome-section" id="welcomeSection">
+                    <div class="welcome-content">
+                        <div class="welcome-header">
+                            <h3>🤖 Welcome to Enhanced ElectroBot!</h3>
+                            <p>Experience intelligent multi-turn conversations with our dual AI agents using advanced BERT analysis on 70+ electronics!</p>
+                        </div>
+                        
+                        <div class="enhanced-features">
+                            <div class="feature-grid">
+                                <div class="feature-card">
+                                    <i class="fas fa-database"></i>
+                                    <h4>Rich Database</h4>
+                                    <p>70+ products across multiple categories with detailed specs and marketplace data</p>
+                                </div>
+                                <div class="feature-card">
+                                    <i class="fas fa-comments"></i>
+                                    <h4>Multi-turn Conversations</h4>
+                                    <p>Contextual conversations that remember your previous questions and preferences</p>
+                                </div>
+                                <div class="feature-card">
+                                    <i class="fas fa-brain"></i>
+                                    <h4>Advanced BERT Analysis</h4>
+                                    <p>Real-time requirement extraction and intelligent product matching</p>
+                                </div>
+                                <div class="feature-card">
+                                    <i class="fas fa-balance-scale"></i>
+                                    <h4>Dual Perspectives</h4>
+                                    <p>Get both premium and value-focused recommendations for informed decisions</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="agents-intro">
+                            <div class="agent-intro tech-optimist">
+                                <div class="agent-mini-avatar">🚀</div>
+                                <div class="intro-content">
+                                    <h4>TechOptimist</h4>
+                                    <p>I champion cutting-edge technology, premium features, and future-proofing! I'll get excited about the latest innovations and explain why premium devices are worth the investment.</p>
+                                    <div class="agent-specialties">
+                                        <span class="specialty-tag">Performance</span>
+                                        <span class="specialty-tag">Innovation</span>
+                                        <span class="specialty-tag">Premium Features</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="agent-intro value-guard">
+                                <div class="agent-mini-avatar">🛡️</div>
+                                <div class="intro-content">
+                                    <h4>ValueGuard</h4>
+                                    <p>I'm your practical voice of reason, focused on value-for-money, real-world usage, and smart spending. I'll question every premium feature and suggest cost-effective alternatives.</p>
+                                    <div class="agent-specialties">
+                                        <span class="specialty-tag">Value</span>
+                                        <span class="specialty-tag">Practicality</span>
+                                        <span class="specialty-tag">Budget-Smart</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="conversation-starters">
+                            <h4>🎯 Start a Conversation:</h4>
+                            <div class="starter-buttons">
+                                <button class="starter-btn" data-message="I need a smartphone under 50k for photography">📱 Photography Smartphone</button>
+                                <button class="starter-btn" data-message="Compare gaming laptops vs MacBooks for video editing">💻 Gaming vs MacBook</button>
+                                <button class="starter-btn" data-message="Best wireless headphones for daily commute">🎧 Commute Headphones</button>
+                                <button class="starter-btn" data-message="Budget tablet for online classes and entertainment">📟 Student Tablet</button>
+                                <button class="starter-btn" data-message="Premium vs budget electronics - which strategy is better?">💰 Premium vs Budget</button>
+                                <button class="starter-btn" data-message="I want the absolute best smartphone money can buy">👑 Flagship Everything</button>
+                            </div>
+                        </div>
+                        
+                        <div class="conversation-tips">
+                            <h4>💡 Conversation Tips:</h4>
+                            <ul>
+                                <li><strong>Be Specific:</strong> Mention your budget, use case, and preferences</li>
+                                <li><strong>Ask Follow-ups:</strong> "What about gaming performance?" or "Any alternatives?"</li>
+                                <li><strong>Challenge Agents:</strong> "TechOptimist, why not save money?" or "ValueGuard, what about future-proofing?"</li>
+                                <li><strong>Compare Products:</strong> "iPhone 15 vs Samsung Galaxy S24"</li>
+                                <li><strong>Request Explanations:</strong> "Explain why this processor is better"</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="call-to-action">
+                            <p><strong>Ready to start? Tell me what electronics you're considering and let the intelligent debate begin! 🔥</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Messages will be inserted here dynamically -->
+            </div>
+
+            <!-- Enhanced Typing Indicator -->
+            <div class="dual-typing-indicator hidden" id="dualTypingIndicator">
+                <div class="agent-typing tech-optimist">
+                    <div class="typing-content">
+                        <div class="agent-mini-avatar">🚀</div>
+                        <div class="typing-text">TechOptimist is analyzing requirements...</div>
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-typing value-guard">
+                    <div class="typing-content">
+                        <div class="agent-mini-avatar">🛡️</div>
+                        <div class="typing-text">ValueGuard is researching alternatives...</div>
+                        <div class="typing-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced BERT Analysis Section -->
+            <div class="bert-analysis hidden" id="bertAnalysis">
+                <div class="analysis-header">
+                    <h4><i class="fas fa-brain"></i> Advanced BERT Analysis Results</h4>
+                    <div class="analysis-metrics">
+                        <div class="metric">
+                            <span class="label">Confidence:</span>
+                            <span class="value confidence-high" id="confidenceScore">0%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">Intent:</span>
+                            <span class="value" id="detectedIntent">Analyzing...</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">Complexity:</span>
+                            <span class="value" id="debateComplexity">Medium</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="requirement-extraction">
+                    <h5><i class="fas fa-tags"></i> Extracted Requirements</h5>
+                    <div class="requirement-tags" id="requirementTags"></div>
+                </div>
+                
+                <div class="agent-analysis-preview">
+                    <div class="agent-preview tech-optimist">
+                        <h5>🚀 TechOptimist Analysis Focus</h5>
+                        <div class="focus-tags" id="techOptimistFocus"></div>
+                        <div class="analysis-strength" id="techStrength"></div>
+                    </div>
+                    <div class="agent-preview value-guard">
+                        <h5>🛡️ ValueGuard Analysis Focus</h5>
+                        <div class="focus-tags" id="valueGuardFocus"></div>
+                        <div class="analysis-strength" id="valueStrength"></div>
+                    </div>
+                </div>
+                
+                <div class="feature-importance">
+                    <h5><i class="fas fa-chart-bar"></i> Feature Importance Analysis</h5>
+                    <div style="position: relative; height: 200px;">
+                        <canvas id="bertChart"></canvas>
+                    </div>
+                </div>
+                
+                <button class="btn btn--outline btn--sm" id="detailedAnalysisBtn">
+                    <i class="fas fa-search-plus"></i> View Detailed Analysis
+                </button>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input">
+                <div class="requirement-prompt" id="requirementPrompt">
+                    <div class="prompt-content">
+                        <i class="fas fa-lightbulb"></i>
+                        <span id="promptText">Tell me your specific requirements: budget, use case, preferred features...</span>
+                        <button class="prompt-close" id="closePrompt">×</button>
+                    </div>
+                </div>
+                
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <input type="text" id="messageInput" placeholder="Ask me about electronics, compare products, or start a debate..." class="form-control" maxlength="500">
+                        <div class="input-counter">
+                            <span id="charCounter">0</span>/500
+                        </div>
+                    </div>
+                    <button class="btn btn--primary send-btn" id="sendBtn" disabled>
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Send</span>
+                    </button>
+                </div>
+                
+                <div class="enhanced-ai-insights" id="enhancedAiInsights">
+                    <div class="insights-grid">
+                        <div class="agent-insights tech-optimist">
+                            <div class="insight-header">
+                                <span class="agent-icon">🚀</span>
+                                <span class="agent-label">TechOptimist Focus</span>
+                            </div>
+                            <div class="insight-content">
+                                <div class="insight-item">
+                                    <span class="insight-label">Primary Interest:</span>
+                                    <span class="insight-value" id="techOptimistInsight">Performance & Innovation</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Recommendation Style:</span>
+                                    <span class="insight-value">Premium-focused</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="agent-insights value-guard">
+                            <div class="insight-header">
+                                <span class="agent-icon">🛡️</span>
+                                <span class="agent-label">ValueGuard Focus</span>
+                            </div>
+                            <div class="insight-content">
+                                <div class="insight-item">
+                                    <span class="insight-label">Primary Interest:</span>
+                                    <span class="insight-value" id="valueGuardInsight">Value & Practicality</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Recommendation Style:</span>
+                                    <span class="insight-value">Budget-conscious</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="shared-insights">
+                            <div class="insight-header">
+                                <span class="agent-icon">🤖</span>
+                                <span class="agent-label">Conversation Context</span>
+                            </div>
+                            <div class="insight-content">
+                                <div class="insight-item">
+                                    <span class="insight-label">Current Category:</span>
+                                    <span class="insight-value" id="detectedCategory">All Electronics</span>
+                                </div>
+                                <div class="insight-item">
+                                    <span class="insight-label">Conversation Flow:</span>
+                                    <span class="insight-value" id="conversationFlow">Getting Started</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" id="askSpecsBtn">
+                            <i class="fas fa-cog"></i> Ask About Specs
+                        </button>
+                        <button class="quick-action-btn" id="comparePricesBtn">
+                            <i class="fas fa-tags"></i> Compare Prices
+                        </button>
+                        <button class="quick-action-btn" id="prosConsBtn">
+                            <i class="fas fa-balance-scale"></i> Pros & Cons
+                        </button>
+                        <button class="quick-action-btn" id="alternativesBtn">
+                            <i class="fas fa-exchange-alt"></i> Show Alternatives
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Product Dashboard -->
+        <section class="product-section">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h2><i class="fas fa-chart-line"></i> Rich Electronics Database</h2>
+                    <p>70+ products with comprehensive marketplace analysis</p>
+                </div>
+                <div class="dashboard-controls">
+                    <select id="categoryFilter" class="form-control">
+                        <option value="all">All Electronics (70+)</option>
+                        <option value="Smartphones">📱 Smartphones (30+)</option>
+                        <option value="Laptops">💻 Laptops (21+)</option>
+                        <option value="Headphones">🎧 Headphones (20+)</option>
+                        <option value="Tablets">📟 Tablets</option>
+                        <option value="Cameras">📷 Cameras</option>
+                        <option value="Smart TVs">📺 Smart TVs</option>
+                        <option value="Gaming">🎮 Gaming</option>
+                        <option value="Smartwatches">⌚ Smartwatches</option>
+                    </select>
+                    <input type="text" id="searchInput" placeholder="Search products, brands, features..." class="form-control">
+                    <select id="sortFilter" class="form-control">
+                        <option value="name">Sort by Name</option>
+                        <option value="price_low">Price: Low to High</option>
+                        <option value="price_high">Price: High to Low</option>
+                        <option value="rating">Highest Rating</option>
+                        <option value="debate_score">Agent Debate Score</option>
+                        <option value="value_score">Value Score</option>
+                        <option value="performance_score">Performance Score</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Enhanced Analytics Section -->
+                <div class="analytics-section">
+                    <div class="analytics-grid">
+                        <div class="stat-card tech-optimist-accent">
+                            <div class="stat-icon"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="totalDevices">70+</div>
+                                <div class="stat-label">Electronics Available</div>
+                                <div class="stat-detail">Comprehensive specs & pricing</div>
+                            </div>
+                        </div>
+                        <div class="stat-card value-guard-accent">
+                            <div class="stat-icon"><i class="fas fa-store"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-number">5</div>
+                                <div class="stat-label">Marketplaces</div>
+                                <div class="stat-detail">Real-time price comparison</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-comments"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="conversationTurns">0</div>
+                                <div class="stat-label">Conversation Turns</div>
+                                <div class="stat-detail">Multi-turn context tracking</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-star"></i></div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="avgRating">4.2</div>
+                                <div class="stat-label">Average Rating</div>
+                                <div class="stat-detail">Across all marketplaces</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container">
+                        <h3><i class="fas fa-chart-bar"></i> Agent Recommendation Analysis</h3>
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="agentComparisonChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3><i class="fas fa-chart-pie"></i> Product Categories</h3>
+                        <div style="position: relative; height: 300px;">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Products Grid -->
+                <div class="products-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-th-large"></i> Product Catalog with AI Insights</h3>
+                        <div class="view-controls">
+                            <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i> Grid</button>
+                            <button class="view-btn" data-view="list"><i class="fas fa-list"></i> List</button>
+                            <div class="filter-indicators" id="filterIndicators"></div>
+                        </div>
+                    </div>
+                    <div class="products-grid" id="productsGrid">
+                        <div class="loading-state">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading comprehensive electronics database...</p>
+                            <p>Preparing dual-agent analysis...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Clear Chat Confirmation Modal -->
+    <div class="modal hidden" id="clearChatModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-broom"></i> Clear Chat History</h3>
+                <button class="modal-close" id="closeClearModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to clear the entire chat history?</p>
+                <p><strong>This action cannot be undone.</strong> All conversation context and agent analysis will be lost.</p>
+                <div class="modal-actions">
+                    <button class="btn btn--secondary" id="cancelClear">Cancel</button>
+                    <button class="btn btn--error" id="confirmClear">
+                        <i class="fas fa-broom"></i> Clear Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
